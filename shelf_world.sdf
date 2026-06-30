@@ -1,0 +1,72 @@
+<?xml version='1.6'?>
+<sdf version='1.6'>
+  <!-- Standalone preview / spawn-pose reference for Gazebo Classic 11.
+       Physics is built in to Classic, so no system plugins are needed.
+       Run with: GAZEBO_MODEL_PATH=/home/user/workspace/design_gz gzserver shelf_world.sdf
+       (In practice the shelf/box/aruco_box models are spawned individually
+       into cr.world; the poses below are the reference layout.) -->
+  <world name='shelf_world'>
+
+    <light type='directional' name='sun'>
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 2.0 m shelf (static), origin at floor centre.
+         4 tiers: board tops at z = 0.40 / 0.90 / 1.40 / 1.90 m
+         (bottom shelf 10 cm off the floor, 50 cm spacing). -->
+    <include>
+      <uri>model://shelf</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Boxes: yaw 90 deg so the 14x8.1 cm face points forward (+/-Y),
+         10 cm gap between their sides along X. Box origin = box centre.
+         Level 1 (board top z=0.40) -> centre z=0.47; Level 2 (top z=0.90) -> z=0.97. -->
+    <include>
+      <name>box_1</name>
+      <uri>model://box</uri>
+      <pose>-0.0905 0 0.47 0 0 1.5708</pose>
+    </include>
+    <include>
+      <name>box_2</name>
+      <uri>model://box</uri>
+      <pose>0.0905 0 0.47 0 0 1.5708</pose>
+    </include>
+    <include>
+      <name>box_3</name>
+      <uri>model://box</uri>
+      <pose>-0.0905 0 0.97 0 0 1.5708</pose>
+    </include>
+    <include>
+      <name>box_4</name>
+      <uri>model://box</uri>
+      <pose>0.0905 0 0.97 0 0 1.5708</pose>
+    </include>
+
+    <!-- 5 cm ArUco marker cube in the middle of the third shelf
+         (board top z=1.40) -> centre z = 1.425, x=0 (centred). -->
+    <include>
+      <name>aruco_marker</name>
+      <uri>model://aruco_box</uri>
+      <pose>0 0 1.425 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>
